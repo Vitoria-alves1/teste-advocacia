@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vasconcelos & Associados | Advocacia & Consultoria Jurídica</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; }
+    h1, h2, h3, .logo { font-family: 'Cinzel', serif; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .section { padding: 75px 0; }
+    .bg-white { background-color: #ffffff; }
+    .hidden { display: none !important; }
+
+    /* TOP BAR & HEADER */
+    .top-bar { background: #091322; color: #cbd5e1; font-size: 0.82rem; padding: 8px 0; border-bottom: 1px solid #1e293b; }
+    .top-content { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .header { background: #0f1f38; position: sticky; top: 0; z-index: 100; border-bottom: 2px solid #c5a059; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; height: 78px; }
+    .logo { font-size: 1.55rem; font-weight: 700; color: #ffffff; text-decoration: none; letter-spacing: 0.5px; }
+    .logo span { color: #c5a059; display: block; font-size: 0.72rem; font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; }
+    .menu { display: flex; gap: 24px; }
+    .menu a { text-decoration: none; color: #e2e8f0; font-weight: 500; font-size: 0.92rem; }
+    .menu a:hover { color: #c5a059; }
+
+    /* BOTÕES E BADGES */
+    .btn-gold { background: #c5a059; color: #091322; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s; }
+    .btn-gold:hover { background: #d4b16a; }
+    .btn-navy { background: #0f1f38; color: #ffffff; border: 1px solid #0f1f38; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-navy:hover { background: #1a335c; }
+    .badge { display: inline-block; background: rgba(197, 160, 89, 0.15); color: #9a7632; border: 1px solid rgba(197, 160, 89, 0.4); padding: 4px 14px; border-radius: 4px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #091322 0%, #132847 100%); color: #ffffff; padding: 80px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 45px; align-items: center; }
+    .hero .badge { color: #e2c07d; background: rgba(197, 160, 89, 0.12); }
+    .hero h1 { font-size: 2.85rem; line-height: 1.15; margin-bottom: 18px; color: #ffffff; }
+    .hero p { color: #cbd5e1; font-size: 1.02rem; margin-bottom: 28px; }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+    .hero-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; }
+    .hero-pillars strong { display: block; color: #c5a059; font-size: 1.1rem; }
+    .hero-pillars span { font-size: 0.82rem; color: #94a3b8; }
+    .hero-img img { width: 100%; border-radius: 8px; border: 2px solid #c5a059; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4); }
+
+    /* ÁREAS DE ATUAÇÃO */
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title h2 { font-size: 2.2rem; color: #0f1f38; margin-bottom: 8px; }
+    .section-title p { color: #475569; max-width: 650px; margin: 0 auto; }
+    .areas-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+    .area-card { background: #ffffff; border: 1px solid #e2e8f0; border-top: 3px solid #0f1f38; padding: 26px; border-radius: 8px; transition: border-color 0.2s, transform 0.2s; }
+    .area-card:hover { border-top-color: #c5a059; transform: translateY(-3px); }
+    .area-card h3 { font-size: 1.25rem; color: #0f1f38; margin-bottom: 10px; }
+    .area-card p { font-size: 0.9rem; color: #475569; margin-bottom: 16px; }
+    .area-link { color: #9a7632; font-weight: 700; font-size: 0.85rem; background: none; border: none; cursor: pointer; text-decoration: underline; }
+
+    /* FERRAMENTA 1: SIMULADOR DE RESCISÃO TRABALHISTA */
+    .tool-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 32px; box-shadow: 0 10px 30px rgba(15, 31, 56, 0.05); }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.86rem; font-weight: 600; color: #0f1f38; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.94rem; color: #1e293b; background: #f8fafc; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .receipt-box { background: #0f1f38; color: #ffffff; padding: 26px; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; }
+    .receipt-box h3 { color: #c5a059; font-size: 1.35rem; border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 10px; margin-bottom: 14px; }
+    .receipt-line { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,0.12); font-size: 0.9rem; }
+    .receipt-line span:first-child { color: #cbd5e1; }
+    .receipt-total { display: flex; justify-content: space-between; padding-top: 14px; margin-top: 8px; border-top: 2px solid #c5a059; font-size: 1.2rem; font-weight: 700; color: #e2c07d; }
+    .legal-disclaimer { font-size: 0.75rem; color: #94a3b8; margin: 12px 0 16px; }
+
+    /* FERRAMENTA 2: GERADOR DE CHECKLIST DE DOCUMENTOS */
+    .checklist-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 25px; }
+    .doc-tab { background: #ffffff; border: 1px solid #cbd5e1; color: #0f1f38; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+    .doc-tab.active { background: #0f1f38; color: #c5a059; border-color: #0f1f38; }
+
+    .checklist-panel { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 26px; max-width: 820px; margin: 0 auto; }
+    .checklist-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .doc-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 10px; cursor: pointer; }
+    .doc-item input { width: 18px; height: 18px; accent-color: #0f1f38; }
+    .doc-item.checked span { text-decoration: line-through; color: #64748b; }
+
+    /* FOOTER & MODAL */
+    .footer { background: #091322; color: #cbd5e1; padding: 55px 0 25px; font-size: 0.9rem; border-top: 3px solid #c5a059; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 35px; margin-bottom: 35px; }
+    .footer h3 { color: #ffffff; font-size: 1.4rem; margin-bottom: 10px; }
+    .footer h4 { color: #c5a059; font-size: 1.05rem; margin-bottom: 10px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .footer-bottom { text-align: center; border-top: 1px solid #1e293b; padding-top: 20px; font-size: 0.82rem; color: #94a3b8; }
+
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9, 19, 34, 0.82); display: flex; justify-content: center; align-items: center; padding: 16px; z-index: 1000; }
+    .modal-box { background: #ffffff; padding: 30px; border-radius: 10px; max-width: 500px; width: 100%; position: relative; border-top: 4px solid #c5a059; max-height: 90vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 15px; right: 15px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+    .btn-whatsapp-legal { width: 100%; background: #15803d; color: #ffffff; border: none; padding: 14px; border-radius: 6px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 10px; }
+
+    @media (max-width: 768px) {
+      .menu { display: none; }
+      .hero-grid, .calc-grid, .form-row { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.15rem; }
+      .hero-pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-content">
+      <span>⚖️ OAB/SP 294.810 • Atendimento Presencial e Digital em Todo o Brasil</span>
+      <span>🔒 Sigilo Profissional Garantido • Plantão Jurídico: (11) 95555-4444</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">VASCONCELOS & ASSOCIADOS<span>Advocacia & Consultoria Jurídica</span></a>
+      <nav class="menu">
+        <a href="#areas">Áreas de Atuação</a>
+        <a href="#simulador">Simulador Trabalhista</a>
+        <a href="#documentos">Checklist de Documentos</a>
+        <a href="#contato">Escritório</a>
+      </nav>
+      <button class="btn-gold open-triage-btn" data-area="Consulta Jurídica Geral">Agendar Análise</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Defesa Técnica • Transparência • Agilidade</span>
+        <h1>Defesa jurídica estratégica para proteger seus direitos e seu patrimônio.</h1>
+        <p>Atuação especializada em Direito Trabalhista, Previdenciário (INSS), Família e Direito Civil, com atendimento humanizado e acompanhamento processual transparente.</p>
+        <div class="hero-buttons">
+          <button class="btn-gold open-triage-btn" data-area="Análise Inicial de Caso">Solicitar Análise do Meu Caso</button>
+          <a href="#simulador" class="btn-navy" style="border-color: #c5a059;">Calcular Rescisão Trabalhista</a>
+        </div>
+        <div class="hero-pillars">
+          <div><strong>+15 Anos</strong><span>De atuação nos tribunais</span></div>
+          <div><strong>100% Digital</strong><span>Assinatura eletrônica segura</span></div>
+          <div><strong>Atendimento Direto</strong><span>Com advogado especialista</span></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="Escritório de advocacia e livros jurídicos">
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREAS DE ATUAÇÃO -->
+  <section id="areas" class="section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">Especialidades</span>
+        <h2>Áreas de Atuação</h2>
+        <p>Soluções jurídicas preventivas e contenciosas conduzidas com rigor técnico</p>
+      </div>
+
+      <div class="areas-grid">
+        <div class="area-card">
+          <h3>Direito Trabalhista</h3>
+          <p>Cálculo e revisão de verbas rescisórias, horas extras não pagas, vínculo empregatício sem registro, assédio e estabilidade.</p>
+          <button class="area-link open-triage-btn" data-area="Direito Trabalhista">Falar com Advogado Trabalhista →</button>
+        </div>
+
+        <div class="area-card">
+          <h3>Direito Previdenciário</h3>
+          <p>Planejamento de aposentadoria, revisão de benefícios negados pelo INSS, auxílio-doença, BPC/LOAS e pensão por morte.</p>
+          <button class="area-link open-triage-btn" data-area="Direito Previdenciário (INSS)">Analisar Benefício INSS →</button>
+        </div>
+
+        <div class="area-card">
+          <h3>Direito de Família</h3>
+          <p>Divórcio consensual ou litigioso, pensão alimentícia, guarda compartilhada, regulamentação de visitas e inventário.</p>
+          <button class="area-link open-triage-btn" data-area="Direito de Família / Sucessões">Consultar Especialista →</button>
+        </div>
+
+        <div class="area-card">
+          <h3>Direito Civil & Consumidor</h3>
+          <p>Indenizações por negativação indevida, problemas com planos de saúde, atrasos em voos/imóveis e revisão de contratos.</p>
+          <button class="area-link open-triage-btn" data-area="Direito Civil / Consumidor">Relatar Problema →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTA REAL 1: SIMULADOR DE RESCISÃO TRABALHISTA -->
+  <section id="simulador" class="section bg-white">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">Ferramenta Interativa</span>
+        <h2>Simulador de Verbas Rescisórias</h2>
+        <p>Calcule uma estimativa imediata dos valores devidos em caso de desligamento profissional</p>
+      </div>
+
+      <div class="tool-box">
+        <div class="calc-grid">
+          <div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="trab-salary">Último Salário Bruto (R$)</label>
+                <input type="number" id="trab-salary" value="2800" min="500" step="100">
+              </div>
+              <div class="form-group">
+                <label for="trab-months">Meses Trabalhados no Total</label>
+                <input type="number" id="trab-months" value="18" min="1" max="360">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="trab-reason">Motivo do Desligamento</label>
+              <select id="trab-reason">
+                <option value="sem_justa_causa">Demissão sem justa causa (pela empresa)</option>
+                <option value="pedido_demissao">Pedido de demissão (pelo trabalhador)</option>
+                <option value="acordo">Acordo entre empresa e empregado (Art. 484-A)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="trab-days">Dias trabalhados no mês atual</label>
+                <input type="number" id="trab-days" value="15" min="1" max="30">
+              </div>
+              <div class="form-group">
+                <label for="trab-vacation">Possui férias vencidas?</label>
+                <select id="trab-vacation">
+                  <option value="nao">Não possuo férias vencidas</option>
+                  <option value="sim">Sim (1 período vencido)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" id="btn-calc-resc" class="btn-navy" style="width: 100%; margin-top: 6px;">Calcular Estimativa Rescisória ⚖️</button>
+          </div>
+
+          <div class="receipt-box">
+            <div>
+              <h3>Demonstrativo Estimado</h3>
+              <div class="receipt-line"><span>Saldo de Salário:</span><strong id="val-saldo">R$ 1.400,00</strong></div>
+              <div class="receipt-line"><span>Aviso Prévio Indenizado:</span><strong id="val-aviso">R$ 3.080,00</strong></div>
+              <div class="receipt-line"><span>13º Salário Proporcional:</span><strong id="val-decimo">R$ 1.400,00</strong></div>
+              <div class="receipt-line"><span>Férias (Prop. + Venc.) + 1/3:</span><strong id="val-ferias">R$ 1.866,67</strong></div>
+              <div class="receipt-line"><span>Multa FGTS (40% ou 20%):</span><strong id="val-fgts">R$ 1.612,80</strong></div>
+
+              <div class="receipt-total">
+                <span>Total Bruto Estimado:</span>
+                <span id="val-total-resc">R$ 9.359,47</span>
+              </div>
+
+              <p class="legal-disclaimer">*Cálculo estimativo sem considerar descontos de INSS/IRRF ou horas extras habituais. Para conferência oficial do TRCT, envie os dados para nossa equipe.</p>
+            </div>
+
+            <button type="button" id="send-resc-whatsapp" class="btn-gold" style="width: 100%;">Conferir Cálculo com Advogado →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTA REAL 2: GERADOR INTERATIVO DE CHECKLIST DE DOCUMENTOS -->
+  <section id="documentos" class="section">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge">Organização Prévia</span>
+        <h2>Checklist de Documentos por Caso</h2>
+        <p>Selecione o assunto abaixo e marque os documentos que você já possui para agilizar seu atendimento</p>
+      </div>
+
+      <div class="checklist-tabs">
+        <button class="doc-tab active" data-topic="trabalhista">Demissão / Trabalhista</button>
+        <button class="doc-tab" data-topic="inss">Aposentadoria / INSS</button>
+        <button class="doc-tab" data-topic="familia">Divórcio / Pensão</button>
+        <button class="doc-tab" data-topic="consumidor">Nome Negativado / Consumidor</button>
+      </div>
+
+      <div class="checklist-panel">
+        <div class="checklist-header">
+          <strong id="checklist-title" style="color: #0f1f38; font-size: 1.05rem;">Documentos para Ação Trabalhista</strong>
+          <span id="checklist-progress" style="font-size: 0.85rem; font-weight: 700; color: #9a7632;">0 de 5 separados</span>
+        </div>
+
+        <div id="checklist-items">
+          <!-- Preenchido via JS -->
+        </div>
+
+        <button type="button" id="send-docs-whatsapp" class="btn-navy" style="width: 100%; margin-top: 12px;">Já Separei os Documentos • Iniciar Atendimento →</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>VASCONCELOS & ASSOCIADOS</h3>
+        <p>Sociedade de Advogados inscrita na OAB/SP. Atuação pautada pela ética, sigilo absoluto e eficiência técnica.</p>
+      </div>
+      <div>
+        <h4>Escritório Sede</h4>
+        <p>📍 Av. Paulista, 1471 - Conj. 804 - Bela Vista, São Paulo/SP</p>
+        <p>🕒 Segunda a Sexta: 08h30 às 18h30</p>
+      </div>
+      <div>
+        <h4>Canais de Atendimento</h4>
+        <p>📱 WhatsApp Plantão: (11) 95555-4444</p>
+        <p>✉️ contato@vasconcelosadv.com.br</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Vasconcelos & Associados Advocacia. Conteúdo meramente informativo nos termos do Provimento 205/2021 da OAB.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE TRIAGEM CONFIDENCIAL -->
+  <div id="triage-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <button id="close-modal" class="modal-close">✕</button>
+      <span class="badge">Sigilo Garantido</span>
+      <h3 style="color: #0f1f38; margin-bottom: 6px;">Triagem Jurídica Inicial</h3>
+      <p style="font-size: 0.88rem; color: #475569; margin-bottom: 14px;">Preencha os dados básicos para encaminharmos seu caso diretamente ao advogado responsável pela área.</p>
+
+      <form id="triage-form">
+        <div class="form-group">
+          <label for="client-name">Seu Nome Completo *</label>
+          <input type="text" id="client-name" placeholder="Digite seu nome" required>
+        </div>
+        <div class="form-group">
+          <label for="client-area">Área Jurídica</label>
+          <input type="text" id="client-area" value="Direito Trabalhista" required>
+        </div>
+        <div class="form-group">
+          <label for="client-urgency">Situação Atual</label>
+          <select id="client-urgency">
+            <option value="Urgente (tenho audiência, prazo ou intimação)">Urgente (tenho prazo, audiência ou intimação)</option>
+            <option value="Quero analisar meus direitos antes de agir">Quero analisar meus direitos antes de agir</option>
+            <option value="Já tenho documentos e quero entrar com ação">Já tenho documentos e quero entrar com ação</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="client-summary">Breve Resumo do Caso *</label>
+          <textarea id="client-summary" rows="3" placeholder="Ex: Fui demitido sem justa causa há 10 dias e a empresa ainda não pagou a rescisão..." required></textarea>
+        </div>
+        <button type="submit" class="btn-whatsapp-legal">Encaminhar Caso ao Advogado (WhatsApp) →</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_ADV = "5511955554444";
+    let ultimoCalculoTexto = "";
+
+    function formatBRL(v) {
+      return "R$ " + v.toFixed(2).replace(".", ",");
+    }
+
+    // 1. SIMULADOR DE VERBAS RESCISÓRIAS
+    function calcularRescisao() {
+      const salario = parseFloat(document.getElementById("trab-salary").value) || 2000;
+      const meses = parseInt(document.getElementById("trab-months").value) || 12;
+      const motivo = document.getElementById("trab-reason").value;
+      const diasMes = parseInt(document.getElementById("trab-days").value) || 15;
+      const feriasVencidas = document.getElementById("trab-vacation").value === "sim";
+
+      // 1. Saldo de salário
+      const saldoSalario = (salario / 30) * diasMes;
+
+      // 2. Aviso prévio (30 dias + 3 dias por ano completo, máx 90 dias)
+      const anosCompletos = Math.floor(meses / 12);
+      const diasAviso = Math.min(90, 30 + (anosCompletos * 3));
+      let avisoPrevio = 0;
+      if (motivo === "sem_justa_causa") {
+        avisoPrevio = (salario / 30) * diasAviso;
+      } else if (motivo === "acordo") {
+        avisoPrevio = ((salario / 30) * diasAviso) * 0.5;
+      }
+
+      // 3. 13º proporcional (considerando meses no ano + 1/12 se aviso indenizado)
+      let mesesAno = (meses % 12) || 6;
+      if (motivo === "sem_justa_causa") mesesAno = Math.min(12, mesesAno + 1);
+      const decimoTerceiro = (salario / 12) * mesesAno;
+
+      // 4. Férias proporcionais + vencidas + 1/3 constitucional
+      let feriasBase = (salario / 12) * mesesAno;
+      if (feriasVencidas) feriasBase += salario;
+      const feriasTotal = feriasBase + (feriasBase / 3);
+
+      // 5. FGTS depositado estimado (8% ao mês) + Multa (40% ou 20%)
+      const fgtsEstimado = (salario * 0.08) * meses;
+      let multaFgts = 0;
+      if (motivo === "sem_justa_causa") multaFgts = fgtsEstimado * 0.40;
+      else if (motivo === "acordo") multaFgts = fgtsEstimado * 0.20;
+
+      const totalGeral = saldoSalario + avisoPrevio + decimoTerceiro + feriasTotal + multaFgts;
+
+      document.getElementById("val-saldo").textContent = formatBRL(saldoSalario);
+      document.getElementById("val-aviso").textContent = formatBRL(avisoPrevio);
+      document.getElementById("val-decimo").textContent = formatBRL(decimoTerceiro);
+      document.getElementById("val-ferias").textContent = formatBRL(feriasTotal);
+      document.getElementById("val-fgts").textContent = formatBRL(multaFgts);
+      document.getElementById("val-total-resc").textContent = formatBRL(totalGeral);
+
+      const motivosLabel = {
+        sem_justa_causa: "Demissão sem justa causa",
+        pedido_demissao: "Pedido de demissão",
+        acordo: "Acordo trabalhista"
+      };
+
+      ultimoCalculoTexto = `Salário: ${formatBRL(salario)} | Tempo: ${meses} meses | Motivo: ${motivosLabel[motivo]} | Total Estimado: ${formatBRL(totalGeral)}`;
+    }
+
+    document.getElementById("btn-calc-resc").addEventListener("click", calcularRescisao);
+    calcularRescisao();
+
+    document.getElementById("send-resc-whatsapp").addEventListener("click", () => {
+      const msg = `Olá Dr(a).! Fiz uma simulação no site da *Vasconcelos & Associados* e gostaria de conferir meus direitos trabalhistas:\n\n⚖️ *Dados da Simulação:*\n${ultimoCalculoTexto}`;
+      window.open(`https://wa.me/${WHATSAPP_ADV}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    // 2. GERADOR INTERATIVO DE CHECKLIST DE DOCUMENTOS
+    const docsDatabase = {
+      trabalhista: {
+        title: "Documentos para Ação ou Revisão Trabalhista",
+        items: [
+          "RG, CPF e Comprovante de Residência atualizado",
+          "Carteira de Trabalho (Física ou PDF da Carteira Digital)",
+          "Termo de Rescisão (TRCT) e Aviso Prévio (se já foi demitido)",
+          "Extrato Analítico do FGTS (aplicativo FGTS da Caixa)",
+          "Últimos 3 holerites / contracheques ou comprovantes de pagamento"
+        ]
+      },
+      inss: {
+        title: "Documentos para Aposentadoria ou Benefício INSS",
+        items: [
+          "RG, CPF e Comprovante de Residência",
+          "Senha do portal Meu INSS (Gov.br)",
+          "Todas as Carteiras de Trabalho e carnês de contribuição (GPS)",
+          "PPP (Perfil Profissiográfico Previdenciário) se trabalhou com insalubridade",
+          "Laudos médicos e exames recentes (em caso de auxílio-doença ou BPC)"
+        ]
+      },
+      familia: {
+        title: "Documentos para Divórcio, Guarda ou Pensão",
+        items: [
+          "RG, CPF e Comprovante de Residência do requerente",
+          "Certidão de Casamento atualizada (emitida há menos de 90 dias)",
+          "Certidão de Nascimento dos filhos menores (se houver)",
+          "Relação de bens imóveis e veículos adquiridos durante o casamento",
+          "Comprovante de renda ou despesas mensais dos filhos (para cálculo de pensão)"
+        ]
+      },
+      consumidor: {
+        title: "Documentos para Direito do Consumidor / Negativação Indevida",
+        items: [
+          "RG, CPF e Comprovante de Residência",
+          "Print ou PDF da consulta no Serasa / SPC mostrando a negativação",
+          "Comprovante de pagamento da dívida ou protocolo de cancelamento",
+          "Prints de conversas, e-mails ou protocolos de atendimento com a empresa",
+          "Contrato ou nota fiscal do serviço/produto contratado"
+        ]
+      }
+    };
+
+    let currentTopic = "trabalhista";
+
+    function renderChecklist(topic) {
+      currentTopic = topic;
+      const data = docsDatabase[topic];
+      document.getElementById("checklist-title").textContent = data.title;
+      const container = document.getElementById("checklist-items");
+
+      container.innerHTML = data.items.map((doc, idx) => `
+        <label class="doc-item" id="doc-row-${idx}">
+          <input type="checkbox" class="doc-check" data-doc="${doc}" onchange="updateDocProgress()">
+          <span>${doc}</span>
+        </label>
+      `).join("");
+
+      updateDocProgress();
+    }
+
+    window.updateDocProgress = function() {
+      const checks = document.querySelectorAll(".doc-check");
+      let count = 0;
+      checks.forEach((chk, idx) => {
+        const row = document.getElementById("doc-row-" + idx);
+        if (chk.checked) {
+          count++;
+          row.classList.add("checked");
+        } else {
+          row.classList.remove("checked");
+        }
+      });
+      document.getElementById("checklist-progress").textContent = `${count} de ${checks.length} separados`;
+    };
+
+    document.querySelectorAll(".doc-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".doc-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderChecklist(tab.getAttribute("data-topic"));
+      });
+    });
+
+    renderChecklist("trabalhista");
+
+    document.getElementById("send-docs-whatsapp").addEventListener("click", () => {
+      const title = docsDatabase[currentTopic].title;
+      const checkedDocs = [];
+      document.querySelectorAll(".doc-check:checked").forEach(c => checkedDocs.push("✔ " + c.getAttribute("data-doc")));
+
+      const lista = checkedDocs.length > 0 ? checkedDocs.join("\n") : "Ainda estou reunindo os documentos.";
+      const msg = `Olá! Usei o checklist do site da *Vasconcelos & Associados* (${title}) e gostaria de agendar atendimento:\n\n📂 *Documentos que já separei:*\n${lista}`;
+      window.open(`https://wa.me/${WHATSAPP_ADV}?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    // 3. MODAL DE TRIAGEM CONFIDENCIAL
+    const modal = document.getElementById("triage-modal");
+    const areaInput = document.getElementById("client-area");
+
+    document.querySelectorAll(".open-triage-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        areaInput.value = btn.getAttribute("data-area");
+        modal.classList.remove("hidden");
+      });
+    });
+
+    document.getElementById("close-modal").addEventListener("click", () => modal.classList.add("hidden"));
+
+    document.getElementById("triage-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("client-name").value.trim();
+      const area = areaInput.value.trim();
+      const urgencia = document.getElementById("client-urgency").value;
+      const resumo = document.getElementById("client-summary").value.trim();
+
+      const msg = `⚖️ *TRIAGEM JURÍDICA - VASCONCELOS & ASSOCIADOS*\n\n` +
+                  `*Nome:* ${nome}\n` +
+                  `*Área:* ${area}\n` +
+                  `*Situação:* ${urgencia}\n` +
+                  `*Relato:* ${resumo}`;
+
+      window.open(`https://wa.me/${WHATSAPP_ADV}?text=${encodeURIComponent(msg)}`, "_blank");
+      modal.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
