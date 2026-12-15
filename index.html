@@ -3,39 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vasconcelos & Associados | Advocacia Estratégica & Consultoria Jurídica</title>
+  <title>Vasconcelos & Associados | Advocacia e Consultoria Jurídica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0b192c;
-      --navy-mid: #142844;
-      --bronze: #a8844c;
-      --bronze-light: #c5a46d;
-      --bronze-soft: rgba(168, 132, 76, 0.12);
-      --ivory: #f9f8f6;
-      --surface: #f1f5f9;
+      --ink: #0f172a;
+      --slate: #1e293b;
+      --accent: #9a7b4f;
+      --accent-dark: #7d623c;
+      --accent-tint: rgba(154, 123, 79, 0.09);
+      --bg-page: #f8fafc;
       --white: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #526071;
+      --text-body: #334155;
+      --text-muted: #64748b;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --success: #15803d;
-      --warning: #b45309;
-      --shadow-sm: 0 4px 16px rgba(11, 25, 44, 0.04);
-      --shadow-md: 0 14px 34px rgba(11, 25, 44, 0.08);
-      --shadow-lg: 0 24px 50px rgba(11, 25, 44, 0.16);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      --danger: #b91c1c;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.14);
+      --radius: 6px;
+      --transition: all 0.25s ease;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html {
@@ -44,19 +42,20 @@
     }
 
     body {
-      background-color: var(--ivory);
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--text-body);
       line-height: 1.65;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      letter-spacing: -0.02em;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -65,24 +64,26 @@
     .bg-white { background-color: var(--white); }
     .hidden { display: none !important; }
 
-    /* ANIMAÇÃO REVEAL */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    /* SVG ICONS */
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
     /* TOP BAR */
     .top-bar {
-      background: #07101d;
-      color: #cbd5e1;
-      font-size: 0.78rem;
+      background: #090e1a;
+      color: #94a3b8;
+      font-size: 0.76rem;
       padding: 9px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      letter-spacing: 0.02em;
     }
 
     .top-content {
@@ -90,20 +91,26 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .top-bar strong { color: var(--bronze-light); }
+    .top-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
 
-    /* HEADER EXECUTIVO */
+    .top-bar strong { color: #e2e8f0; font-weight: 600; }
+
+    /* HEADER */
     .header {
-      background: rgba(11, 25, 44, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(168, 132, 76, 0.45);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
@@ -111,59 +118,50 @@
       justify-content: space-between;
       align-items: center;
       height: 78px;
-      gap: 14px;
+      gap: 16px;
     }
 
     .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 1.25rem;
       font-weight: 700;
-      color: var(--white);
+      color: var(--ink);
       text-decoration: none;
-      line-height: 1.05;
-      letter-spacing: 0.4px;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
     }
 
     .logo span {
-      color: var(--bronze-light);
+      color: var(--accent);
       display: block;
-      font-size: 0.66rem;
-      font-family: 'Inter', sans-serif;
-      letter-spacing: 2px;
+      font-size: 0.65rem;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      font-weight: 600;
-      margin-top: 3px;
+      font-weight: 700;
+      margin-top: 4px;
     }
 
     .menu {
       display: flex;
-      gap: 26px;
+      gap: 28px;
       align-items: center;
     }
 
     .menu a {
       text-decoration: none;
-      color: #e2e8f0;
+      color: var(--text-body);
       font-weight: 500;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: var(--transition);
-      position: relative;
-      padding: 4px 0;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
     }
 
-    .menu a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 1.5px;
-      background: var(--bronze-light);
-      transition: var(--transition);
+    .menu a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
     }
-
-    .menu a:hover { color: var(--bronze-light); }
-    .menu a:hover::after { width: 100%; }
 
     .nav-actions {
       display: flex;
@@ -173,87 +171,38 @@
 
     .mobile-toggle {
       display: none;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--white);
-      font-size: 1.3rem;
+      background: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
       width: 42px;
       height: 42px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       cursor: pointer;
       align-items: center;
       justify-content: center;
     }
 
-    /* BOTÕES & BADGES */
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bronze-soft);
-      color: #876632;
-      border: 1px solid rgba(168, 132, 76, 0.35);
-      padding: 5px 14px;
-      border-radius: 4px;
-      font-size: 0.72rem;
+    /* BOTÕES & TAGS */
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1.1px;
+      letter-spacing: 0.14em;
       margin-bottom: 14px;
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
     }
 
-    .btn-gold {
-      background: var(--bronze);
+    .btn-primary {
+      background: var(--ink);
       color: var(--white);
-      border: none;
+      border: 1px solid var(--ink);
       padding: 13px 24px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: var(--transition);
-      box-shadow: 0 6px 20px rgba(168, 132, 76, 0.25);
-    }
-
-    .btn-gold:hover {
-      background: #92713d;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--white);
-      border: 1px solid rgba(197, 164, 109, 0.55);
-      padding: 13px 24px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.92rem;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: var(--transition);
-    }
-
-    .btn-outline-light:hover {
-      background: rgba(197, 164, 109, 0.15);
-      border-color: var(--bronze-light);
-    }
-
-    .btn-navy {
-      background: var(--navy);
-      color: var(--white);
-      border: 1px solid var(--navy);
-      padding: 13px 24px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -263,78 +212,111 @@
       transition: var(--transition);
     }
 
-    .btn-navy:hover {
-      background: var(--navy-mid);
-      transform: translateY(-1px);
+    .btn-primary:hover {
+      background: var(--slate);
+      border-color: var(--slate);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--white);
+      border: 1px solid var(--accent);
+      padding: 13px 24px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      padding: 13px 24px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: var(--white);
     }
 
     /* HERO SECTION */
     .hero {
-      background: radial-gradient(circle at top right, #173052 0%, #0b192c 60%, #07101d 100%);
-      color: var(--white);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
       padding: 76px 0 88px;
-      position: relative;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
+      gap: 54px;
       align-items: center;
     }
 
-    .hero .badge {
-      color: var(--bronze-light);
-      background: rgba(197, 164, 109, 0.12);
-    }
-
     .hero h1 {
-      font-size: clamp(2.15rem, 4vw, 3.25rem);
-      line-height: 1.12;
-      margin-bottom: 18px;
-      color: var(--white);
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      line-height: 1.22;
+      margin-bottom: 20px;
+      color: var(--ink);
       font-weight: 700;
     }
 
-    .hero h1 em {
-      color: var(--bronze-light);
-      font-style: italic;
-      font-weight: 600;
-    }
-
     .hero p {
-      color: #cbd5e1;
+      color: var(--text-muted);
       font-size: 1.02rem;
-      margin-bottom: 30px;
-      max-width: 560px;
+      margin-bottom: 32px;
+      max-width: 550px;
     }
 
     .hero-buttons {
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 42px;
     }
 
     .hero-pillars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 22px;
+      gap: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
     }
 
     .hero-pillars strong {
       display: block;
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--bronze-light);
-      font-size: 1.55rem;
-      line-height: 1.1;
+      font-family: 'Libre Baskerville', serif;
+      color: var(--ink);
+      font-size: 1.25rem;
+      margin-bottom: 4px;
     }
 
     .hero-pillars span {
       font-size: 0.8rem;
-      color: #94a3b8;
+      color: var(--text-muted);
+      display: block;
     }
 
     .hero-img-card {
@@ -343,112 +325,117 @@
 
     .hero-img-card img {
       width: 100%;
-      height: 420px;
+      height: 440px;
       object-fit: cover;
-      border-radius: var(--radius-md);
-      border: 1px solid rgba(197, 164, 109, 0.4);
-      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius);
+      filter: contrast(1.03);
       display: block;
     }
 
     .hero-oab-seal {
       position: absolute;
-      bottom: 18px;
-      left: 18px;
-      right: 18px;
-      background: rgba(11, 25, 44, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(197, 164, 109, 0.4);
-      padding: 14px 18px;
-      border-radius: var(--radius-sm);
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(15, 23, 42, 0.94);
+      color: var(--white);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--accent);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .hero-oab-seal strong {
       font-size: 0.88rem;
-      color: var(--white);
       display: block;
+      font-weight: 600;
     }
 
     .hero-oab-seal span {
       font-size: 0.76rem;
-      color: var(--bronze-light);
+      color: #cbd5e1;
     }
 
     /* TÍTULOS DE SEÇÃO */
     .section-title {
+      margin-bottom: 46px;
+      max-width: 680px;
+    }
+
+    .section-title.centered {
       text-align: center;
-      margin-bottom: 44px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-title.centered .eyebrow {
+      border-left: none;
+      padding-left: 0;
     }
 
     .section-title h2 {
-      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
-      color: var(--navy);
-      margin-bottom: 10px;
-      line-height: 1.15;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.25;
     }
 
     .section-title p {
       color: var(--text-muted);
-      font-size: 0.98rem;
-      max-width: 640px;
-      margin: 0 auto;
+      font-size: 0.96rem;
     }
 
     /* ÁREAS DE ATUAÇÃO */
     .areas-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 24px;
     }
 
     .area-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--navy);
-      padding: 28px 24px;
-      border-radius: var(--radius-md);
+      padding: 32px 26px;
+      border-radius: var(--radius);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-sm);
       transition: var(--transition);
     }
 
     .area-card:hover {
-      transform: translateY(-5px);
-      border-top-color: var(--bronze);
+      border-color: var(--accent);
       box-shadow: var(--shadow-md);
     }
 
     .area-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--bronze);
-      margin-bottom: 8px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
       display: block;
     }
 
     .area-card h3 {
-      font-size: 1.55rem;
-      color: var(--navy);
-      margin-bottom: 10px;
+      font-size: 1.28rem;
+      color: var(--ink);
+      margin-bottom: 12px;
     }
 
     .area-card p {
       font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .area-link {
-      color: var(--navy);
-      font-weight: 700;
-      font-size: 0.86rem;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.85rem;
       background: none;
       border: none;
       cursor: pointer;
@@ -459,41 +446,41 @@
       transition: color 0.2s;
     }
 
-    .area-link:hover { color: var(--bronze); }
+    .area-link:hover { color: var(--accent); }
 
     /* CENTRAL DE CALCULADORAS JURÍDICAS */
     .calc-tabs {
       display: flex;
-      justify-content: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
     }
 
     .calc-tab-btn {
-      background: var(--ivory);
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      color: var(--navy);
-      padding: 11px 20px;
-      border-radius: var(--radius-sm);
+      color: var(--text-body);
+      padding: 10px 18px;
+      border-radius: var(--radius);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: var(--transition);
     }
 
     .calc-tab-btn.active {
-      background: var(--navy);
-      color: var(--bronze-light);
-      border-color: var(--navy);
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
     }
 
     .tool-box {
-      background: var(--ivory);
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius);
       padding: 32px;
-      box-shadow: var(--shadow-md);
     }
 
     .calc-grid {
@@ -503,12 +490,12 @@
       align-items: stretch;
     }
 
-    .form-group { margin-bottom: 15px; }
+    .form-group { margin-bottom: 16px; }
     .form-group label {
       display: block;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--navy);
+      color: var(--ink);
       margin-bottom: 6px;
     }
 
@@ -516,11 +503,11 @@
     .form-group select,
     .form-group textarea {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      color: var(--text-main);
+      padding: 11px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      color: var(--ink);
       background: var(--white);
       transition: border-color 0.2s;
     }
@@ -529,31 +516,30 @@
     .form-group select:focus,
     .form-group textarea:focus {
       outline: none;
-      border-color: var(--bronze);
+      border-color: var(--ink);
     }
 
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
 
     .receipt-box {
-      background: var(--navy);
+      background: var(--ink);
       color: var(--white);
-      padding: 26px;
-      border-radius: var(--radius-md);
+      padding: 28px;
+      border-radius: var(--radius);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      border: 1px solid rgba(197, 164, 109, 0.3);
     }
 
     .receipt-box h3 {
-      color: var(--bronze-light);
-      font-size: 1.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding-bottom: 12px;
+      color: var(--white);
+      font-size: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 14px;
       margin-bottom: 14px;
     }
 
@@ -562,13 +548,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
-      font-size: 0.88rem;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.87rem;
     }
 
     .receipt-line span:first-child { color: #cbd5e1; }
-    .receipt-line strong { white-space: nowrap; font-weight: 600; }
+    .receipt-line strong { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
 
     .receipt-total {
       display: flex;
@@ -577,62 +563,60 @@
       gap: 10px;
       padding-top: 16px;
       margin-top: 10px;
-      border-top: 2px solid var(--bronze);
-      font-size: 1.18rem;
+      border-top: 1px solid var(--accent);
+      font-size: 1.12rem;
       font-weight: 700;
-      color: var(--bronze-light);
+      color: #e2c699;
+      font-variant-numeric: tabular-nums;
     }
 
     .legal-disclaimer {
       font-size: 0.74rem;
       color: #94a3b8;
       margin: 14px 0 18px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .status-alert {
-      padding: 16px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.08);
-      border-left: 4px solid var(--bronze-light);
-      margin: 14px 0;
-      font-size: 0.92rem;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--accent);
+      margin: 12px 0;
+      font-size: 0.9rem;
     }
 
     /* CHECKLIST DE DOCUMENTOS */
     .checklist-tabs {
       display: flex;
       gap: 8px;
-      justify-content: center;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .doc-tab {
       background: var(--white);
-      border: 1px solid var(--border);
-      color: var(--navy);
+      border: 1px solid var(--border-strong);
+      color: var(--text-body);
       padding: 10px 18px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: var(--transition);
     }
 
     .doc-tab.active {
-      background: var(--navy);
-      color: var(--bronze-light);
-      border-color: var(--navy);
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
     }
 
     .checklist-panel {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius);
       padding: 28px;
-      max-width: 840px;
-      margin: 0 auto;
       box-shadow: var(--shadow-sm);
     }
 
@@ -652,23 +636,23 @@
       align-items: flex-start;
       gap: 12px;
       padding: 13px 14px;
-      background: var(--ivory);
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       margin-bottom: 10px;
       cursor: pointer;
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       transition: background 0.2s;
     }
 
-    .doc-item:hover { background: #f1efe9; }
+    .doc-item:hover { background: #f1f5f9; }
 
     .doc-item input {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
       flex-shrink: 0;
-      accent-color: var(--navy);
+      accent-color: var(--ink);
     }
 
     .doc-item.checked span {
@@ -677,71 +661,58 @@
     }
 
     .checklist-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
+      display: flex;
       gap: 12px;
-      margin-top: 16px;
+      flex-wrap: wrap;
+      margin-top: 18px;
     }
 
-    .btn-copy-docs {
-      background: var(--surface);
-      color: var(--navy);
-      border: 1px solid #cbd5e1;
-      padding: 13px 18px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .btn-copy-docs:hover { background: #e2e8f0; }
-
-    /* CORPO JURÍDICO (SÓCIOS) */
+    /* CORPO JURÍDICO */
     .partners-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 24px;
     }
 
     .partner-card {
-      background: var(--ivory);
+      background: var(--bg-page);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 28px;
+      border-radius: var(--radius);
+      padding: 30px;
       display: flex;
-      gap: 18px;
+      gap: 20px;
       align-items: flex-start;
     }
 
-    .partner-initials {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-sm);
-      background: var(--navy);
-      color: var(--bronze-light);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
+    .partner-monogram {
+      width: 54px;
+      height: 54px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.15rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      border: 1px solid var(--bronze);
+      border-bottom: 3px solid var(--accent);
     }
 
     .partner-card h3 {
-      font-size: 1.45rem;
-      color: var(--navy);
-      line-height: 1.15;
+      font-size: 1.22rem;
+      color: var(--ink);
+      line-height: 1.25;
     }
 
     .partner-oab {
       display: block;
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--bronze);
-      margin: 4px 0 8px;
+      color: var(--accent);
+      margin: 5px 0 10px;
+      letter-spacing: 0.03em;
     }
 
     .partner-card p {
@@ -749,18 +720,16 @@
       color: var(--text-muted);
     }
 
-    /* FAQ JURÍDICO */
+    /* FAQ */
     .faq-list {
-      max-width: 840px;
-      margin: 0 auto;
+      max-width: 860px;
     }
 
     .faq-item {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
       margin-bottom: 12px;
-      overflow: hidden;
     }
 
     .faq-question {
@@ -769,13 +738,13 @@
       background: none;
       border: none;
       text-align: left;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      color: var(--navy);
+      color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       cursor: pointer;
     }
 
@@ -784,17 +753,19 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       display: none;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
     }
 
     .faq-item.open .faq-answer { display: block; }
 
     /* FOOTER */
     .footer {
-      background: #07101d;
+      background: #090e1a;
       color: #cbd5e1;
       padding: 64px 0 32px;
       font-size: 0.88rem;
-      border-top: 2px solid var(--bronze);
+      border-top: 2px solid var(--accent);
     }
 
     .footer-grid {
@@ -806,17 +777,22 @@
 
     .footer h3 {
       color: var(--white);
-      font-size: 1.5rem;
+      font-size: 1.25rem;
       margin-bottom: 10px;
     }
 
     .footer h4 {
-      color: var(--bronze-light);
-      font-size: 0.95rem;
+      color: var(--white);
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 12px;
-      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .footer p {
+      margin-bottom: 8px;
+      color: #94a3b8;
     }
 
     .footer-bottom {
@@ -824,38 +800,40 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 22px;
       font-size: 0.78rem;
-      color: #94a3b8;
+      color: #64748b;
     }
 
     /* BOTÃO FLUTUANTE */
-    .whatsapp-float {
+    .floating-cta {
       position: fixed;
       bottom: 22px;
       right: 22px;
-      background: var(--navy);
+      background: var(--ink);
       color: var(--white);
-      border: 1px solid var(--bronze);
-      padding: 14px 22px;
-      border-radius: 50px;
+      border: 1px solid var(--accent);
+      padding: 13px 22px;
+      border-radius: var(--radius);
       font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.35);
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-lg);
       cursor: pointer;
       z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       transition: var(--transition);
     }
 
-    .whatsapp-float:hover {
-      background: var(--navy-mid);
-      transform: translateY(-2px);
+    .floating-cta:hover {
+      background: var(--slate);
     }
 
     /* MODAL DE TRIAGEM */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(7, 16, 29, 0.84);
-      backdrop-filter: blur(5px);
+      background: rgba(9, 14, 26, 0.82);
+      backdrop-filter: blur(4px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -865,12 +843,12 @@
 
     .modal-box {
       background: var(--white);
-      padding: 30px;
-      border-radius: var(--radius-md);
+      padding: 32px;
+      border-radius: var(--radius);
       max-width: 500px;
       width: 100%;
       position: relative;
-      border-top: 4px solid var(--bronze);
+      border-top: 3px solid var(--accent);
       max-height: 92vh;
       overflow-y: auto;
       box-shadow: var(--shadow-lg);
@@ -878,109 +856,104 @@
 
     .modal-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      background: var(--surface);
+      top: 16px;
+      right: 16px;
+      background: var(--bg-page);
       border: 1px solid var(--border);
       width: 34px;
       height: 34px;
-      border-radius: 50%;
+      border-radius: var(--radius);
       cursor: pointer;
-      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
     }
 
-    .btn-whatsapp-legal {
+    .btn-submit-legal {
       width: 100%;
-      background: var(--success);
+      background: var(--ink);
       color: var(--white);
       border: none;
-      padding: 15px;
-      border-radius: var(--radius-sm);
-      font-size: 0.96rem;
-      font-weight: 700;
+      padding: 14px;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
       margin-top: 10px;
-      transition: background 0.2s;
+      transition: var(--transition);
     }
 
-    .btn-whatsapp-legal:hover { background: #166534; }
+    .btn-submit-legal:hover { background: var(--slate); }
 
-    /* OTIMIZAÇÃO MOBILE COMPLETA */
+    /* RESPONSIVIDADE MOBILE */
     @media (max-width: 900px) {
       .hero-grid,
       .calc-grid,
       .footer-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 32px;
       }
 
-      .hero-img-card img { height: 300px; }
+      .hero-img-card img { height: 320px; }
     }
 
     @media (max-width: 768px) {
       .section { padding: 56px 0; }
       .top-content { justify-content: center; text-align: center; }
-      .top-content span:last-child { display: none; }
+      .top-item.hide-sm { display: none; }
 
       .mobile-toggle { display: flex; }
 
       .menu {
         display: none;
         flex-direction: column;
+        align-items: flex-start;
         position: absolute;
         top: 78px;
         left: 0;
         width: 100%;
-        background: var(--navy);
-        padding: 22px 24px;
-        gap: 16px;
-        border-bottom: 2px solid var(--bronze);
-        box-shadow: var(--shadow-lg);
+        background: var(--white);
+        padding: 20px 24px;
+        gap: 14px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
       }
 
       .menu.active { display: flex; }
 
-      .logo { font-size: 1.2rem; }
-      .logo span { font-size: 0.58rem; letter-spacing: 1.2px; }
-      .header .btn-gold { padding: 10px 14px; font-size: 0.82rem; }
+      .logo { font-size: 1.08rem; }
+      .logo span { font-size: 0.58rem; letter-spacing: 0.14em; }
+      .header .btn-primary { padding: 10px 14px; font-size: 0.82rem; }
 
-      .hero { padding: 42px 0 56px; }
+      .hero { padding: 44px 0 56px; }
       .hero-buttons { flex-direction: column; }
       .hero-buttons a, .hero-buttons button { width: 100%; }
 
-      .hero-pillars { grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-      .hero-pillars strong { font-size: 1.25rem; }
-      .hero-pillars span { font-size: 0.72rem; display: block; line-height: 1.25; }
+      .hero-pillars { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .hero-pillars strong { font-size: 1.05rem; }
+      .hero-pillars span { font-size: 0.72rem; line-height: 1.3; }
 
-      .calc-tabs {
-        justify-content: flex-start;
+      .calc-tabs, .checklist-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
-        padding-bottom: 6px;
+        padding-bottom: 8px;
       }
-      .calc-tab-btn { white-space: nowrap; flex-shrink: 0; }
+      .calc-tab-btn, .doc-tab { white-space: nowrap; flex-shrink: 0; }
 
-      .tool-box { padding: 20px 16px; }
+      .tool-box, .checklist-panel { padding: 20px 16px; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .receipt-box { padding: 20px 16px; }
 
-      .checklist-tabs {
-        justify-content: flex-start;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding-bottom: 6px;
-      }
-      .doc-tab { white-space: nowrap; flex-shrink: 0; }
-      .checklist-panel { padding: 20px 16px; }
-      .checklist-actions { grid-template-columns: 1fr; }
+      .checklist-actions { flex-direction: column; }
+      .checklist-actions button { width: 100%; }
 
-      .whatsapp-float {
+      .floating-cta {
         left: 16px;
         right: 16px;
         bottom: 14px;
         width: calc(100% - 32px);
-        text-align: center;
-        border-radius: var(--radius-sm);
+        justify-content: center;
       }
 
       .footer { padding-bottom: 76px; }
@@ -991,54 +964,62 @@
 
   <div class="top-bar">
     <div class="container top-content">
-      <span>⚖️ <strong>OAB/SP 294.810</strong> • Atendimento Presencial (Av. Paulista) e Videoconferência Nacional</span>
-      <span>🔒 Sigilo Profissional Garantido • Plantão: (11) 95555-4444</span>
+      <span class="top-item">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <strong>OAB/SP 294.810</strong> — Atendimento Presencial e Digital em Todo o Brasil
+      </span>
+      <span class="top-item hide-sm">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Sigilo Profissional Garantido • Central: (11) 95555-4444
+      </span>
     </div>
   </div>
 
   <header class="header">
     <div class="container nav-container">
-      <a href="#" class="logo">VASCONCELOS & ASSOCIADOS<span>Advocacia & Consultoria Jurídica</span></a>
+      <a href="#" class="logo">VASCONCELOS & ASSOCIADOS<span>Advocacia e Consultoria Jurídica</span></a>
       <nav class="menu" id="nav-menu">
         <a href="#areas">Áreas de Atuação</a>
-        <a href="#calculadoras">Calculadoras Jurídicas</a>
-        <a href="#documentos">Checklist Documental</a>
-        <a href="#socios">Corpo Jurídico</a>
+        <a href="#calculadoras">Calculadoras</a>
+        <a href="#documentos">Documentação</a>
+        <a href="#socios">Sócios</a>
         <a href="#faq">Dúvidas</a>
-        <a href="#contato">Escritório</a>
+        <a href="#contato">Contato</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn-gold open-triage-btn" data-area="Consulta Jurídica Inicial">Agendar Consulta</button>
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir Menu">☰</button>
+        <button class="btn-primary open-triage-btn" data-area="Consulta Jurídica">Agendar Consulta</button>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir Menu">
+          <svg class="icon" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <section class="hero">
     <div class="container hero-grid">
-      <div class="reveal">
-        <span class="badge">Rigor Técnico • Estratégia • Sigilo</span>
-        <h1>Defesa jurídica <em>estratégica</em> para proteger seus direitos e seu patrimônio.</h1>
-        <p>Atuação especializada em Direito Trabalhista, Previdenciário (INSS), Família e Consumidor. Conduzimos cada demanda com transparência, agilidade digital e acompanhamento direto com o sócio responsável.</p>
+      <div>
+        <span class="eyebrow">Rigor Técnico • Estratégia • Sigilo</span>
+        <h1>Defesa jurídica estratégica para proteger seus direitos e seu patrimônio.</h1>
+        <p>Atuação especializada em Direito Trabalhista, Previdenciário, Família e Consumidor. Conduzimos cada demanda com transparência, protocolos digitais e acompanhamento direto pelo sócio responsável.</p>
         <div class="hero-buttons">
-          <button class="btn-gold open-triage-btn" data-area="Análise Inicial de Caso">Solicitar Análise do Meu Caso →</button>
-          <a href="#calculadoras" class="btn-outline-light">Calculadoras e Prazos</a>
+          <button class="btn-primary open-triage-btn" data-area="Análise Inicial de Caso">Solicitar Análise do Caso</button>
+          <a href="#calculadoras" class="btn-outline">Calculadoras e Prazos Legais</a>
         </div>
         <div class="hero-pillars">
           <div><strong>+15 Anos</strong><span>Atuação nos tribunais</span></div>
           <div><strong>100% Digital</strong><span>Assinatura eletrônica</span></div>
-          <div><strong>Direto</strong><span>Com o especialista</span></div>
+          <div><strong>Direto</strong><span>Com o sócio especialista</span></div>
         </div>
       </div>
 
-      <div class="hero-img-card reveal">
+      <div class="hero-img-card">
         <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=85" alt="Biblioteca jurídica Vasconcelos & Associados">
         <div class="hero-oab-seal">
           <div>
-            <strong>Atendimento Presencial & Online</strong>
-            <span>Consultas por videoconferência para todo o Brasil</span>
+            <strong>Atendimento Presencial e Videoconferência</strong>
+            <span>Consultoria jurídica estruturada com sigilo absoluto</span>
           </div>
-          <span style="font-size:1.3rem;">⚖️</span>
+          <svg class="icon" style="color:#e2c699; width:22px; height:22px;" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 7h18"/><path d="M5 7l-2 7h4l-2-7z"/><path d="M19 7l-2 7h4l-2-7z"/></svg>
         </div>
       </div>
     </div>
@@ -1047,45 +1028,45 @@
   <!-- ÁREAS DE ATUAÇÃO -->
   <section id="areas" class="section">
     <div class="container">
-      <div class="section-title reveal">
-        <span class="badge">Especialidades</span>
+      <div class="section-title">
+        <span class="eyebrow">Especialidades</span>
         <h2>Áreas de Atuação</h2>
-        <p>Soluções jurídicas preventivas e contenciosas estruturadas sob medida para cada caso</p>
+        <p>Soluções jurídicas preventivas e contenciosas conduzidas com fundamentação técnica e transparência.</p>
       </div>
 
       <div class="areas-grid">
-        <div class="area-card reveal">
+        <div class="area-card">
           <div>
-            <span class="area-num">01.</span>
+            <span class="area-num">01 / TRABALHISTA</span>
             <h3>Direito Trabalhista</h3>
-            <p>Cálculo e revisão de verbas rescisórias, horas extras, vínculo sem registro, assédio moral, insalubridade e estabilidade gestante ou acidentária.</p>
+            <p>Cálculo e revisão de verbas rescisórias, horas extras, reconhecimento de vínculo, assédio moral, insalubridade e estabilidades legais.</p>
           </div>
           <button class="area-link open-triage-btn" data-area="Direito Trabalhista">Consultar Especialista →</button>
         </div>
 
-        <div class="area-card reveal">
+        <div class="area-card">
           <div>
-            <span class="area-num">02.</span>
+            <span class="area-num">02 / PREVIDENCIÁRIO</span>
             <h3>Direito Previdenciário</h3>
-            <p>Planejamento previdenciário, revisão e concessão de aposentadorias, recursos contra benefícios negados pelo INSS, auxílio-doença e BPC/LOAS.</p>
+            <p>Planejamento de aposentadoria, revisão de cálculos, recursos administrativos e judiciais contra benefícios negados pelo INSS e BPC/LOAS.</p>
           </div>
-          <button class="area-link open-triage-btn" data-area="Direito Previdenciário (INSS)">Analisar Benefício INSS →</button>
+          <button class="area-link open-triage-btn" data-area="Direito Previdenciário (INSS)">Analisar Benefício →</button>
         </div>
 
-        <div class="area-card reveal">
+        <div class="area-card">
           <div>
-            <span class="area-num">03.</span>
+            <span class="area-num">03 / FAMÍLIA E SUCESSÕES</span>
             <h3>Direito de Família</h3>
-            <p>Divórcio consensual em cartório ou litigioso, fixação e revisão de pensão alimentícia, guarda compartilhada, inventário e partilha de bens.</p>
+            <p>Divórcio consensual em cartório ou litigioso, fixação e revisão de pensão alimentícia, guarda compartilhada, inventário e partilha patrimonial.</p>
           </div>
-          <button class="area-link open-triage-btn" data-area="Direito de Família e Sucessões">Agendar Reunião Sigilosa →</button>
+          <button class="area-link open-triage-btn" data-area="Direito de Família e Sucessões">Agendar Reunião →</button>
         </div>
 
-        <div class="area-card reveal">
+        <div class="area-card">
           <div>
-            <span class="area-num">04.</span>
-            <h3>Direito Civil & Consumidor</h3>
-            <p>Indenizações por negativação indevida, negativa de cobertura em planos de saúde, atrasos de voos, golpes bancários e revisão contratual.</p>
+            <span class="area-num">04 / CÍVEL E CONSUMIDOR</span>
+            <h3>Direito Civil e Consumidor</h3>
+            <p>Ações indenizatórias por negativação indevida, negativa de cobertura em planos de saúde, fraudes bancárias e revisão contratual.</p>
           </div>
           <button class="area-link open-triage-btn" data-area="Direito Civil e Consumidor">Relatar Ocorrência →</button>
         </div>
@@ -1096,20 +1077,20 @@
   <!-- CENTRAL DE CALCULADORAS JURÍDICAS -->
   <section id="calculadoras" class="section bg-white">
     <div class="container">
-      <div class="section-title reveal">
-        <span class="badge">Utilidade Jurídica</span>
-        <h2>Calculadoras & Verificador de Prazos</h2>
-        <p>Ferramentas práticas para simular valores e verificar se o seu direito ainda está dentro do prazo legal</p>
+      <div class="section-title">
+        <span class="eyebrow">Ferramentas de Apoio</span>
+        <h2>Calculadoras e Verificador de Prazos</h2>
+        <p>Simule valores estimados e verifique se a sua demanda ainda se encontra dentro do prazo prescricional.</p>
       </div>
 
-      <div class="calc-tabs reveal">
-        <button class="calc-tab-btn active" data-calc="rescisao">1. Rescisão Trabalhista</button>
-        <button class="calc-tab-btn" data-calc="prazos">2. Verificador de Prazo (Prescrição)</button>
-        <button class="calc-tab-btn" data-calc="pensao">3. Estimativa de Pensão Alimentícia</button>
+      <div class="calc-tabs">
+        <button class="calc-tab-btn active" data-calc="rescisao">Rescisão Trabalhista</button>
+        <button class="calc-tab-btn" data-calc="prazos">Verificador de Prescrição</button>
+        <button class="calc-tab-btn" data-calc="pensao">Parâmetro de Pensão Alimentícia</button>
       </div>
 
       <!-- CALCULADORA 1: RESCISÃO TRABALHISTA -->
-      <div class="tool-box calc-panel reveal" id="panel-rescisao">
+      <div class="tool-box calc-panel" id="panel-rescisao">
         <div class="calc-grid">
           <div>
             <div class="form-row">
@@ -1126,9 +1107,9 @@
             <div class="form-group">
               <label for="trab-reason">Modalidade do Desligamento</label>
               <select id="trab-reason">
-                <option value="sem_justa_causa">Demissão sem justa causa (pela empresa)</option>
-                <option value="pedido_demissao">Pedido de demissão (pelo empregado)</option>
-                <option value="acordo">Acordo legal (Art. 484-A CLT)</option>
+                <option value="sem_justa_causa">Demissão sem justa causa (iniciativa do empregador)</option>
+                <option value="pedido_demissao">Pedido de demissão (iniciativa do empregado)</option>
+                <option value="acordo">Acordo legal (Art. 484-A da CLT)</option>
               </select>
             </div>
 
@@ -1136,7 +1117,7 @@
               <div class="form-group">
                 <label for="trab-notice">Aviso Prévio</label>
                 <select id="trab-notice">
-                  <option value="indenizado">Indenizado (não cumpriu)</option>
+                  <option value="indenizado">Indenizado (não cumprido)</option>
                   <option value="trabalhado">Trabalhado</option>
                 </select>
               </div>
@@ -1147,7 +1128,7 @@
             </div>
 
             <div class="form-group">
-              <label for="trab-vacation">Possui férias vencidas (mais de 1 ano sem tirar)?</label>
+              <label for="trab-vacation">Possui férias vencidas (período aquisitivo completo)?</label>
               <select id="trab-vacation">
                 <option value="nao">Não possuo férias vencidas</option>
                 <option value="sim">Sim (1 período vencido)</option>
@@ -1169,10 +1150,10 @@
                 <span id="val-total-resc">R$ 0,00</span>
               </div>
 
-              <p class="legal-disclaimer">*Cálculo automático em tempo real (valores brutos antes de INSS/IRRF). Envie para nossa equipe auditar seu Termo de Rescisão (TRCT).</p>
+              <p class="legal-disclaimer">Valores brutos referenciais antes das retenções legais (INSS e IRRF). Encaminhe o cálculo para conferência técnica do Termo de Rescisão (TRCT).</p>
             </div>
 
-            <button type="button" id="send-resc-whatsapp" class="btn-gold" style="width: 100%;">Auditar Rescisão com Advogado →</button>
+            <button type="button" id="send-resc-whatsapp" class="btn-accent" style="width: 100%;">Solicitar Conferência do Cálculo →</button>
           </div>
         </div>
       </div>
@@ -1182,30 +1163,30 @@
         <div class="calc-grid">
           <div>
             <div class="form-group">
-              <label for="prazo-tipo">Tipo de Demanda Jurídica</label>
+              <label for="prazo-tipo">Natureza da Demanda</label>
               <select id="prazo-tipo">
-                <option value="trabalhista">Ação Trabalhista (Prazo: 2 anos após saída)</option>
-                <option value="consumidor">Direito do Consumidor / Defeito (Prazo: 5 anos)</option>
-                <option value="civil">Reparação Civil / Acidente / Cobrança (Prazo: 3 anos)</option>
+                <option value="trabalhista">Ação Trabalhista (Prazo bienal: 2 anos após o término)</option>
+                <option value="consumidor">Direito do Consumidor (Prazo quinquenal: 5 anos)</option>
+                <option value="civil">Reparação Civil / Responsabilidade (Prazo trienal: 3 anos)</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="prazo-data">Data da Demissão ou do Ocorrido</label>
+              <label for="prazo-data">Data da Demissão ou do Fato Ocorrido</label>
               <input type="date" id="prazo-data">
             </div>
-            <p style="font-size:0.84rem; color:var(--text-muted);">Informe a data aproximada para verificar se o seu direito ainda pode ser exigido judicialmente.</p>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Informe a data aproximada para verificar a contagem ordinária do prazo prescricional.</p>
           </div>
 
           <div class="receipt-box">
             <div>
-              <h3>Status do Prazo Legal</h3>
+              <h3>Análise Preliminar de Prazo</h3>
               <div class="status-alert" id="prazo-resultado-box">
-                <strong id="prazo-status-titulo" style="display:block; color:var(--bronze-light); font-size:1.05rem; margin-bottom:6px;">Selecione uma data ao lado</strong>
-                <span id="prazo-status-desc" style="color:#e2e8f0; font-size:0.88rem;">O sistema calculará automaticamente a data limite de prescrição.</span>
+                <strong id="prazo-status-titulo" style="display:block; color:#e2c699; font-size:1rem; margin-bottom:6px;">Selecione uma data</strong>
+                <span id="prazo-status-desc" style="color:#e2e8f0; font-size:0.86rem;">O sistema calculará automaticamente a data limite ordinária.</span>
               </div>
-              <p class="legal-disclaimer">*Existem causas legais que suspendem ou interrompem a prescrição (como menores de idade ou processos administrativos). Consulte um advogado.</p>
+              <p class="legal-disclaimer">Existem hipóteses legais de suspensão ou interrupção da prescrição que devem ser avaliadas individualmente por um advogado.</p>
             </div>
-            <button type="button" class="btn-gold open-triage-btn" data-area="Análise de Prazo Prescricional" style="width:100%;">Consultar Advogado Sobre Meu Prazo →</button>
+            <button type="button" class="btn-accent open-triage-btn" data-area="Análise de Prazo Prescricional" style="width:100%;">Consultar Sobre Meu Prazo →</button>
           </div>
         </div>
       </div>
@@ -1219,24 +1200,24 @@
               <input type="number" id="pensao-renda" value="4500" min="500" step="100">
             </div>
             <div class="form-group">
-              <label for="pensao-perc">Percentual de Referência: <strong id="pensao-perc-label" style="color:var(--bronze);">20%</strong></label>
-              <input type="range" id="pensao-perc" min="10" max="35" value="20" style="padding:0; accent-color:var(--navy);">
-              <small style="display:block; color:var(--text-muted); font-size:0.78rem; margin-top:4px;">Na prática forense, costuma variar entre 15% e 30% conforme o binômio necessidade x possibilidade.</small>
+              <label for="pensao-perc">Percentual de Referência: <strong id="pensao-perc-label" style="color:var(--accent);">20%</strong></label>
+              <input type="range" id="pensao-perc" min="10" max="35" value="20" style="padding:0; accent-color:var(--ink);">
+              <small style="display:block; color:var(--text-muted); font-size:0.78rem; margin-top:4px;">Na jurisprudência, o parâmetro usual situa-se entre 15% e 30%, conforme o binômio necessidade e possibilidade.</small>
             </div>
           </div>
 
           <div class="receipt-box">
             <div>
-              <h3>Parâmetro de Pensão</h3>
+              <h3>Parâmetro de Alimentos</h3>
               <div class="receipt-line"><span>Base de Cálculo Líquida:</span><strong id="pensao-base-val">R$ 4.500,00</strong></div>
               <div class="receipt-line"><span>Percentual Aplicado:</span><strong id="pensao-perc-val">20%</strong></div>
               <div class="receipt-total">
                 <span>Valor Mensal Estimado:</span>
                 <span id="pensao-total-val">R$ 900,00</span>
               </div>
-              <p class="legal-disclaimer">*Não existe percentual fixo na lei; o juiz analisa as despesas da criança e a capacidade financeira de ambos os pais.</p>
+              <p class="legal-disclaimer">A legislação não estabelece percentual fixo; a fixação judicial considera as necessidades do alimentando e a capacidade financeira das partes.</p>
             </div>
-            <button type="button" class="btn-gold open-triage-btn" data-area="Direito de Família - Pensão Alimentícia" style="width:100%;">Solicitar Análise de Pensão →</button>
+            <button type="button" class="btn-accent open-triage-btn" data-area="Direito de Família - Pensão Alimentícia" style="width:100%;">Solicitar Análise Familiar →</button>
           </div>
         </div>
       </div>
@@ -1246,30 +1227,30 @@
   <!-- CHECKLIST DE DOCUMENTOS -->
   <section id="documentos" class="section">
     <div class="container">
-      <div class="section-title reveal">
-        <span class="badge">Organização Prévia</span>
+      <div class="section-title">
+        <span class="eyebrow">Preparação Documental</span>
         <h2>Checklist de Documentos por Área</h2>
-        <p>Marque os documentos que você já possui separados. Seu progresso fica salvo automaticamente neste aparelho.</p>
+        <p>Selecione a matéria jurídica e marque os documentos já reunidos. O progresso permanece salvo neste dispositivo.</p>
       </div>
 
-      <div class="checklist-tabs reveal">
+      <div class="checklist-tabs">
         <button class="doc-tab active" data-topic="trabalhista">Trabalhista</button>
-        <button class="doc-tab" data-topic="inss">INSS / Aposentadoria</button>
-        <button class="doc-tab" data-topic="familia">Divórcio / Pensão</button>
-        <button class="doc-tab" data-topic="consumidor">Consumidor / Bancário</button>
+        <button class="doc-tab" data-topic="inss">Previdenciário (INSS)</button>
+        <button class="doc-tab" data-topic="familia">Família e Sucessões</button>
+        <button class="doc-tab" data-topic="consumidor">Cível e Consumidor</button>
       </div>
 
-      <div class="checklist-panel reveal">
+      <div class="checklist-panel">
         <div class="checklist-header">
-          <strong id="checklist-title" style="color: var(--navy); font-size: 1.05rem;">Documentos para Ação Trabalhista</strong>
-          <span id="checklist-progress" style="font-size: 0.84rem; font-weight: 700; color: var(--bronze);">0 de 5 separados</span>
+          <strong id="checklist-title" style="color: var(--ink); font-size: 1.02rem;">Documentos para Ação Trabalhista</strong>
+          <span id="checklist-progress" style="font-size: 0.82rem; font-weight: 700; color: var(--accent);">0 de 5 reunidos</span>
         </div>
 
         <div id="checklist-items"></div>
 
         <div class="checklist-actions">
-          <button type="button" id="copy-docs-btn" class="btn-copy-docs">📋 Copiar Lista</button>
-          <button type="button" id="send-docs-whatsapp" class="btn-navy">Enviar Lista ao Escritório →</button>
+          <button type="button" id="copy-docs-btn" class="btn-outline">Copiar Relação de Documentos</button>
+          <button type="button" id="send-docs-whatsapp" class="btn-primary">Encaminhar Lista para Triagem →</button>
         </div>
       </div>
     </div>
@@ -1278,54 +1259,54 @@
   <!-- CORPO JURÍDICO -->
   <section id="socios" class="section bg-white">
     <div class="container">
-      <div class="section-title reveal">
-        <span class="badge">Governança & Liderança</span>
+      <div class="section-title">
+        <span class="eyebrow">Sócios Responsáveis</span>
         <h2>Corpo Jurídico</h2>
-        <p>Atendimento conduzido diretamente por advogados especialistas, sem intermediação de robôs</p>
+        <p>Condução técnica direta pelos sócios do escritório, com atendimento personalizado em todas as fases.</p>
       </div>
 
       <div class="partners-grid">
-        <div class="partner-card reveal">
-          <div class="partner-initials">RV</div>
+        <div class="partner-card">
+          <div class="partner-monogram">RV</div>
           <div>
             <h3>Dr. Rodrigo Vasconcelos</h3>
             <span class="partner-oab">OAB/SP 294.810 • Sócio Fundador</span>
-            <p>Mestre em Direito do Trabalho e Processo Civil pela PUC-SP. Mais de 15 anos de experiência em contencioso estratégico e negociações complexas.</p>
+            <p>Mestre em Direito do Trabalho e Processo Civil pela PUC-SP. Atuação de mais de 15 anos em contencioso estratégico, auditoria trabalhista e negociações complexas.</p>
           </div>
         </div>
 
-        <div class="partner-card reveal">
-          <div class="partner-initials">CA</div>
+        <div class="partner-card">
+          <div class="partner-monogram">CA</div>
           <div>
             <h3>Dra. Camila Alvarenga</h3>
             <span class="partner-oab">OAB/SP 338.104 • Sócia Diretora</span>
-            <p>Especialista em Direito Previdenciário (RGPS/RPPS) e Direito das Famílias e Sucessões, com foco em planejamento patrimonial e inventários.</p>
+            <p>Especialista em Direito Previdenciário (RGPS/RPPS) e Direito das Famílias e Sucessões, com foco em planejamento previdenciário, inventários e partilhas.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ JURÍDICO -->
+  <!-- FAQ -->
   <section id="faq" class="section">
     <div class="container">
-      <div class="section-title reveal">
-        <span class="badge">Esclarecimentos</span>
-        <h2>Dúvidas Frequentes</h2>
+      <div class="section-title">
+        <span class="eyebrow">Esclarecimentos</span>
+        <h2>Perguntas Frequentes</h2>
       </div>
 
-      <div class="faq-list reveal">
+      <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-question">Como funciona o atendimento 100% digital? <span>+</span></button>
-          <div class="faq-answer">Realizamos a reunião inicial por videoconferência (Google Meet ou WhatsApp Vídeo). Todos os documentos podem ser enviados em PDF ou foto nítida, e a procuração é assinada digitalmente pelo celular com validade jurídica em todo o Brasil.</div>
+          <button class="faq-question">Como funciona o atendimento digital e a assinatura de documentos? <span>+</span></button>
+          <div class="faq-answer">A reunião inicial pode ser realizada por videoconferência (Google Meet). Os documentos são analisados em formato digital (PDF) e a procuração é assinada eletronicamente com validade jurídica em todo o território nacional.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">Como funciona o sigilo das informações enviadas na triagem? <span>+</span></button>
-          <div class="faq-answer">Toda comunicação realizada com nosso escritório é protegida pelo sigilo profissional previsto no Estatuto da Advocacia e da OAB (Lei nº 8.906/94), mesmo antes da contratação formal.</div>
+          <button class="faq-question">As informações enviadas na triagem são protegidas por sigilo? <span>+</span></button>
+          <div class="faq-answer">Sim. Toda comunicação encaminhada ao escritório é resguardada pelo sigilo profissional previsto no Estatuto da Advocacia e da OAB (Lei nº 8.906/94), independentemente da contratação posterior.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">Como acompanhar o andamento do meu processo? <span>+</span></button>
-          <div class="faq-answer">Nossa equipe envia relatórios objetivos diretamente no seu WhatsApp sempre que há uma movimentação relevante ou despacho judicial, traduzindo o "juridiquês" para uma linguagem clara.</div>
+          <button class="faq-question">De que forma o cliente acompanha o andamento do processo? <span>+</span></button>
+          <div class="faq-answer">Nossa equipe envia relatórios objetivos sempre que ocorre uma movimentação relevante ou decisão judicial, explicando de maneira clara cada etapa processual.</div>
         </div>
       </div>
     </div>
@@ -1339,36 +1320,37 @@
       </div>
       <div>
         <h4>Escritório Sede</h4>
-        <p>📍 Av. Paulista, 1471 — Conj. 804, Bela Vista, São Paulo/SP</p>
-        <p>🕒 Segunda a Sexta: 08h30 às 18h30</p>
+        <p>Av. Paulista, 1471 — Conj. 804, Bela Vista, São Paulo/SP</p>
+        <p>Segunda a Sexta: 08h30 às 18h30</p>
       </div>
       <div>
-        <h4>Canais de Atendimento</h4>
-        <p>📱 WhatsApp Triagem: (11) 95555-4444</p>
-        <p>✉️ contato@vasconcelosadv.com.br</p>
+        <h4>Canais Institucionais</h4>
+        <p>Telefone / WhatsApp: (11) 95555-4444</p>
+        <p>E-mail: contato@vasconcelosadv.com.br</p>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Vasconcelos & Associados Advocacia. Conteúdo meramente informativo nos termos do Provimento 205/2021 da OAB.</p>
+      <p>© 2026 Vasconcelos & Associados Advocacia. Conteúdo informativo nos termos do Provimento 205/2021 do Conselho Federal da OAB.</p>
     </div>
   </footer>
 
-  <button class="whatsapp-float open-triage-btn" data-area="Atendimento Jurídico">
-    ⚖️ Iniciar Triagem Sigilosa
+  <button class="floating-cta open-triage-btn" data-area="Atendimento Jurídico">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Iniciar Triagem Sigilosa
   </button>
 
   <!-- MODAL DE TRIAGEM JURÍDICA -->
   <div id="triage-modal" class="modal-overlay hidden">
     <div class="modal-box">
       <button id="close-modal" class="modal-close" aria-label="Fechar">✕</button>
-      <span class="badge">Sigilo Garantido • OAB/SP</span>
-      <h3 style="color: var(--navy); font-size:1.75rem; margin-bottom: 4px;">Triagem Jurídica Inicial</h3>
-      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">Preencha os dados para encaminharmos seu atendimento ao sócio especialista.</p>
+      <span class="eyebrow">Sigilo Garantido • OAB/SP</span>
+      <h3 style="color: var(--ink); font-size:1.5rem; margin-bottom: 6px;">Triagem Jurídica Inicial</h3>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 16px;">Preencha os dados abaixo para direcionarmos o seu atendimento ao sócio responsável pela área.</p>
 
       <form id="triage-form">
         <div class="form-group">
-          <label for="client-name">Seu Nome Completo *</label>
-          <input type="text" id="client-name" placeholder="Digite seu nome" required>
+          <label for="client-name">Nome Completo *</label>
+          <input type="text" id="client-name" placeholder="Digite seu nome completo" required>
         </div>
 
         <div class="form-row">
@@ -1377,7 +1359,7 @@
             <input type="text" id="client-area" value="Direito Trabalhista" required>
           </div>
           <div class="form-group">
-            <label for="client-mode">Formato de Reunião</label>
+            <label for="client-mode">Modalidade Preferida</label>
             <select id="client-mode">
               <option value="Videoconferência (Online)">Videoconferência (Online)</option>
               <option value="Presencial (Av. Paulista)">Presencial (Av. Paulista)</option>
@@ -1389,18 +1371,18 @@
         <div class="form-group">
           <label for="client-urgency">Situação Atual</label>
           <select id="client-urgency">
-            <option value="Urgente (tenho prazo, audiência ou intimação)">Urgente (tenho prazo, audiência ou intimação)</option>
-            <option value="Quero analisar meus direitos antes de agir">Quero analisar meus direitos antes de agir</option>
-            <option value="Já tenho documentos e quero entrar com ação">Já tenho documentos e quero entrar com ação</option>
+            <option value="Urgente (prazo, audiência ou intimação em curso)">Urgente (prazo, audiência ou intimação em curso)</option>
+            <option value="Consulta preventiva / análise de direitos">Consulta preventiva / análise de direitos</option>
+            <option value="Documentação reunida para ingresso de medida">Documentação reunida para ingresso de medida</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="client-summary">Breve Relato do Caso *</label>
-          <textarea id="client-summary" rows="3" placeholder="Descreva resumidamente o que aconteceu..." required></textarea>
+          <label for="client-summary">Síntese do Caso *</label>
+          <textarea id="client-summary" rows="3" placeholder="Descreva objetivamente a situação..." required></textarea>
         </div>
 
-        <button type="submit" class="btn-whatsapp-legal">Encaminhar para Triagem (WhatsApp) →</button>
+        <button type="submit" class="btn-submit-legal">Encaminhar para Triagem →</button>
       </form>
     </div>
   </div>
@@ -1411,23 +1393,14 @@
 
     const formatBRL = (v) => "R$ " + v.toFixed(2).replace(".", ",");
 
-    // 1. SCROLL REVEAL & MENU MOBILE
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add("visible");
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
+    // 1. MENU MOBILE
     const mobileToggle = document.getElementById("mobile-toggle");
     const navMenu = document.getElementById("nav-menu");
     mobileToggle.addEventListener("click", () => {
       navMenu.classList.toggle("active");
-      mobileToggle.textContent = navMenu.classList.contains("active") ? "✕" : "☰";
     });
     document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", () => {
       navMenu.classList.remove("active");
-      mobileToggle.textContent = "☰";
     }));
 
     // 2. ABAS DAS CALCULADORAS JURÍDICAS
@@ -1501,7 +1474,7 @@
     calcularRescisao();
 
     document.getElementById("send-resc-whatsapp").addEventListener("click", () => {
-      const msg = `Olá Dr(a).! Realizei uma simulação trabalhista no site da *Vasconcelos & Associados* e gostaria de auditar meus valores:\n\n⚖️ *Resumo:*\n${ultimoCalculoTexto}`;
+      const msg = `Olá. Realizei uma simulação trabalhista no portal da *Vasconcelos & Associados* e gostaria de solicitar a conferência técnica:\n\n*Resumo da Simulação:*\n${ultimoCalculoTexto}`;
       window.open(`https://wa.me/${WHATSAPP_ADV}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
@@ -1527,17 +1500,17 @@
       const desc = document.getElementById("prazo-status-desc");
 
       if (diffDias < 0) {
-        titulo.textContent = `⚠️ Prazo ordinário encerrado em ${limiteFormatado}`;
+        titulo.textContent = `Prazo ordinário encerrado em ${limiteFormatado}`;
         titulo.style.color = "#fca5a5";
-        desc.textContent = `O prazo padrão de ${anosPrazo} anos já transcorreu. Contudo, existem exceções legais (suspensão ou interrupção) que merecem análise técnica.`;
+        desc.textContent = `O prazo geral de ${anosPrazo} anos já transcorreu. Recomenda-se análise técnica para verificar eventuais causas suspensivas ou interruptivas.`;
       } else if (diffDias <= 90) {
-        titulo.textContent = `🚨 Atenção: Restam apenas ${diffDias} dias (até ${limiteFormatado})`;
+        titulo.textContent = `Atenção: Restam ${diffDias} dias (até ${limiteFormatado})`;
         titulo.style.color = "#fcd34d";
-        desc.textContent = `Seu prazo está na reta final! Recomendamos iniciar a triagem documental imediatamente para evitar a perda do direito.`;
+        desc.textContent = `O prazo prescricional encontra-se em fase final. Recomenda-se iniciar a triagem documental com prioridade.`;
       } else {
-        titulo.textContent = `✅ Dentro do prazo legal (até ${limiteFormatado})`;
+        titulo.textContent = `Dentro do prazo legal (até ${limiteFormatado})`;
         titulo.style.color = "#86efac";
-        desc.textContent = `Você ainda possui aproximadamente ${diffDias} dias dentro da regra geral de ${anosPrazo} anos para ingressar com a medida cabível.`;
+        desc.textContent = `Restam aproximadamente ${diffDias} dias dentro da regra geral de ${anosPrazo} anos para o ajuizamento da medida cabível.`;
       }
     }
 
@@ -1564,52 +1537,52 @@
     pensaoPerc.addEventListener("input", calcularPensao);
     calcularPensao();
 
-    // 6. CHECKLIST DE DOCUMENTOS COM MEMÓRIA LOCAL (LOCALSTORAGE)
+    // 6. CHECKLIST DE DOCUMENTOS COM MEMÓRIA LOCAL
     const docsDatabase = {
       trabalhista: {
         title: "Documentos para Ação Trabalhista",
         items: [
-          "RG, CPF e Comprovante de Residência atualizado",
-          "Carteira de Trabalho (Física ou PDF da Carteira Digital)",
-          "Termo de Rescisão (TRCT) e Aviso Prévio (se já foi desligado)",
-          "Extrato Analítico do FGTS (aplicativo FGTS da Caixa)",
-          "Últimos 3 holerites, conversas ou provas da jornada"
+          "Documento de identidade (RG/CNH), CPF e comprovante de residência atualizado",
+          "Carteira de Trabalho (física ou arquivo PDF da Carteira de Trabalho Digital)",
+          "Termo de Rescisão do Contrato de Trabalho (TRCT) e aviso prévio",
+          "Extrato analítico atualizado do FGTS",
+          "Comprovantes de pagamento (holerites) e registros da jornada de trabalho"
         ]
       },
       inss: {
-        title: "Documentos para Aposentadoria / INSS",
+        title: "Documentos para Demanda Previdenciária (INSS)",
         items: [
-          "RG, CPF e Comprovante de Residência",
-          "Acesso ao portal Meu INSS (CPF e senha Gov.br)",
-          "Todas as Carteiras de Trabalho e carnês de contribuição (GPS)",
-          "PPP (Perfil Profissiográfico) caso tenha trabalhado com agentes nocivos",
-          "Laudos médicos, receitas e exames recentes (auxílio-doença ou BPC)"
+          "Documento de identidade (RG/CNH), CPF e comprovante de residência",
+          "Credenciais de acesso ao portal Meu INSS (Gov.br)",
+          "Carteiras de Trabalho e guias de recolhimento previdenciário (GPS)",
+          "Perfil Profissiográfico Previdenciário (PPP), se houve exposição a agentes nocivos",
+          "Laudos médicos, exames e receitas atualizadas (para benefícios por incapacidade)"
         ]
       },
       familia: {
-        title: "Documentos para Divórcio ou Pensão",
+        title: "Documentos para Direito de Família e Sucessões",
         items: [
-          "RG, CPF e Comprovante de Residência",
-          "Certidão de Casamento atualizada (expedida há menos de 90 dias)",
-          "Certidão de Nascimento dos filhos menores",
-          "Matrícula de imóveis, CRLV de veículos e extratos a partilhar",
-          "Planilha ou comprovantes das despesas mensais dos filhos"
+          "Documento de identidade (RG/CNH), CPF e comprovante de residência",
+          "Certidão de casamento atualizada (expedida há menos de 90 dias)",
+          "Certidão de nascimento dos filhos menores ou incapazes",
+          "Matrículas de imóveis, CRLV de veículos e extratos bancários a partilhar",
+          "Comprovantes das despesas mensais ordinárias dos filhos"
         ]
       },
       consumidor: {
-        title: "Documentos para Direito do Consumidor",
+        title: "Documentos para Direito Civil e do Consumidor",
         items: [
-          "RG, CPF e Comprovante de Residência",
-          "Extrato ou print do Serasa / SPC indicando a restrição",
-          "Comprovantes de pagamento ou protocolo de cancelamento",
-          "Prints de conversas, e-mails ou protocolos de atendimento (SAC)",
-          "Contrato assinado, apólice ou nota fiscal do produto/serviço"
+          "Documento de identidade (RG/CNH), CPF e comprovante de residência",
+          "Comprovante de inscrição em órgãos de proteção ao crédito (Serasa / SPC)",
+          "Comprovantes de pagamento, faturas ou protocolos de cancelamento",
+          "Registros de atendimento (protocolos de SAC, e-mails ou notificações)",
+          "Contrato assinado, apólice ou nota fiscal referente à relação jurídica"
         ]
       }
     };
 
     let currentTopic = "trabalhista";
-    let savedChecks = JSON.parse(localStorage.getItem("vasconcelos_docs_v1") || "{}");
+    let savedChecks = JSON.parse(localStorage.getItem("vasconcelos_docs_v2") || "{}");
 
     function renderChecklist(topic) {
       currentTopic = topic;
@@ -1645,8 +1618,8 @@
           row.classList.remove("checked");
         }
       });
-      localStorage.setItem("vasconcelos_docs_v1", JSON.stringify(savedChecks));
-      document.getElementById("checklist-progress").textContent = `${count} de ${checks.length} separados`;
+      localStorage.setItem("vasconcelos_docs_v2", JSON.stringify(savedChecks));
+      document.getElementById("checklist-progress").textContent = `${count} de ${checks.length} reunidos`;
     };
 
     document.querySelectorAll(".doc-tab").forEach(tab => {
@@ -1661,27 +1634,29 @@
 
     document.getElementById("copy-docs-btn").addEventListener("click", () => {
       const data = docsDatabase[currentTopic];
-      const text = `${data.title} - Vasconcelos & Associados:\n\n` + data.items.map(i => `• ${i}`).join("\n");
+      const text = `${data.title} — Vasconcelos & Associados:\n\n` + data.items.map(i => `- ${i}`).join("\n");
       navigator.clipboard.writeText(text);
       const btn = document.getElementById("copy-docs-btn");
-      btn.textContent = "✔ Lista Copiada!";
-      setTimeout(() => btn.textContent = "📋 Copiar Lista", 2500);
+      btn.textContent = "Relação Copiada";
+      setTimeout(() => btn.textContent = "Copiar Relação de Documentos", 2500);
     });
 
     document.getElementById("send-docs-whatsapp").addEventListener("click", () => {
       const title = docsDatabase[currentTopic].title;
       const checkedDocs = [];
-      document.querySelectorAll(".doc-check:checked").forEach(c => checkedDocs.push("✔ " + c.dataset.doc));
+      document.querySelectorAll(".doc-check:checked").forEach(c => checkedDocs.push("- " + c.dataset.doc));
 
-      const lista = checkedDocs.length > 0 ? checkedDocs.join("\n") : "Ainda estou reunindo os documentos iniciais.";
-      const msg = `Olá! Organizei meus documentos no site da *Vasconcelos & Associados* (${title}) e gostaria de agendar atendimento:\n\n📂 *Documentos já separados:*\n${lista}`;
+      const lista = checkedDocs.length > 0 ? checkedDocs.join("\n") : "Documentação em fase inicial de organização.";
+      const msg = `Olá. Organizei a relação documental no portal da *Vasconcelos & Associados* (${title}) e gostaria de agendar triagem:\n\n*Documentos reunidos:*\n${lista}`;
       window.open(`https://wa.me/${WHATSAPP_ADV}?text=${encodeURIComponent(msg)}`, "_blank");
     });
 
     // 7. FAQ ACORDEÃO
     document.querySelectorAll(".faq-question").forEach(btn => {
       btn.addEventListener("click", () => {
-        btn.parentElement.classList.toggle("open");
+        const item = btn.parentElement;
+        item.classList.toggle("open");
+        btn.querySelector("span").textContent = item.classList.contains("open") ? "−" : "+";
       });
     });
 
@@ -1707,12 +1682,12 @@
       const urgencia = document.getElementById("client-urgency").value;
       const resumo = document.getElementById("client-summary").value.trim();
 
-      const msg = `⚖️ *TRIAGEM JURÍDICA — VASCONCELOS & ASSOCIADOS*\n\n` +
-                  `*Cliente:* ${nome}\n` +
+      const msg = `*TRIAGEM JURÍDICA — VASCONCELOS & ASSOCIADOS*\n\n` +
+                  `*Nome:* ${nome}\n` +
                   `*Área:* ${area}\n` +
-                  `*Formato preferido:* ${formato}\n` +
+                  `*Modalidade:* ${formato}\n` +
                   `*Situação:* ${urgencia}\n` +
-                  `*Relato:* ${resumo}`;
+                  `*Síntese:* ${resumo}`;
 
       window.open(`https://wa.me/${WHATSAPP_ADV}?text=${encodeURIComponent(msg)}`, "_blank");
       modal.classList.add("hidden");
